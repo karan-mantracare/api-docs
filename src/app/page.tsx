@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, Code2, ShieldCheck } from "lucide-react";
+import { requireAuthenticatedUser } from "@/lib/auth";
 import { PortalHeader } from "@/components/PortalHeader";
 
-export default function IntegrationSelectionPage() {
+export default async function IntegrationSelectionPage() {
+  const user = await requireAuthenticatedUser("/");
+
   return (
     <div className="min-h-screen bg-[#f6f8fc]">
-      <PortalHeader />
+      <PortalHeader userName={user.name} userEmail={user.email} />
 
       <main className="mx-auto max-w-5xl px-6 py-14">
         <div className="max-w-2xl">

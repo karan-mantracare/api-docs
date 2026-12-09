@@ -1,4 +1,4 @@
-import { Pool, PoolClient } from "pg";
+import { Pool } from "pg";
 
 declare global {
   // eslint-disable-next-line no-var
@@ -28,54 +28,4 @@ export function getPool(): Pool {
     global.__pgPool = createPool();
   }
   return global.__pgPool;
-}
-
-/**
- * Runs a callback inside a transaction under the restricted `app_runtime` role
- * (NOBYPASSRLS) with `app.current_user_id` set transaction-locally.
- */
-export async function withUserContext<T>(
-  userId: string,
-  fn: (client: PoolClient) => Promise<T>
-): Promise<T> {
-  const pool = getPool();
-  const client = await pool.connect();
-  try {
-    await client.query("BEGIN");
-    await client.query("SET LOCAL ROLE app_runtime");
-    await client.query("SELECT set_config('app.current_user_id', $1, true)", [
-      userId,
-    ]);
-    const result = await fn(client);
-    await client.query("COMMIT");
-    return result;
-  } catch (err) {
-    await client.query("ROLLBACK").catch(() => {});
-    throw err;
-  } finally {
-    client.release();
-  }
-}
-
-/**
- * Runs a callback inside a transaction under the restricted `app_runtime` role
- * without a user context (for session lookup or narrowly scoped failure logging).
- */
-export async function withAppRuntime<T>(
-  fn: (client: PoolClient) => Promise<T>
-): Promise<T> {
-  const pool = getPool();
-  const client = await pool.connect();
-  try {
-    await client.query("BEGIN");
-    await client.query("SET LOCAL ROLE app_runtime");
-    const result = await fn(client);
-    await client.query("COMMIT");
-    return result;
-  } catch (err) {
-    await client.query("ROLLBACK").catch(() => {});
-    throw err;
-  } finally {
-    client.release();
-  }
 }

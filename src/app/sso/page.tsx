@@ -1,4 +1,5 @@
 import { Building2, KeyRound } from "lucide-react";
+import { requireAuthenticatedUser } from "@/lib/auth";
 import { PortalHeader } from "@/components/PortalHeader";
 
 const SSO_PROVIDERS = [
@@ -16,10 +17,12 @@ const SSO_PROVIDERS = [
   },
 ];
 
-export default function SsoPage() {
+export default async function SsoPage() {
+  const user = await requireAuthenticatedUser("/sso");
+
   return (
     <div className="min-h-screen bg-[#f6f8fc]">
-      <PortalHeader />
+      <PortalHeader userName={user.name} userEmail={user.email} />
 
       <main className="mx-auto max-w-5xl px-6 py-12">
         <div className="max-w-2xl">
@@ -32,7 +35,8 @@ export default function SsoPage() {
           <p className="mt-3 text-base text-slate-600">
             MantraCare supports enterprise Single Sign-On for client
             organizations so employees can sign in with their existing work
-            credentials.
+            credentials. (Portal users sign in to this documentation portal with
+            email and password.)
           </p>
         </div>
 

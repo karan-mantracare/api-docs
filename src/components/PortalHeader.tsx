@@ -1,12 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowLeft, LogOut } from "lucide-react";
+import { useState } from "react";
 import { withBasePath } from "@/lib/base-path";
 
-export function PortalHeader() {
+interface PortalHeaderProps {
+  userName: string;
+  userEmail: string;
+}
+
+export function PortalHeader({ userName, userEmail }: PortalHeaderProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    try {
+      await fetch(withBasePath("/api/auth/logout"), { method: "POST" });
+    } finally {
+      router.push("/login");
+      router.refresh();
+    }
+  }
 
   return (
     <header className="border-b border-slate-200 bg-white">
@@ -32,6 +50,22 @@ export function PortalHeader() {
               Back to Integrations
             </Link>
           )}
+        </div>
+
+        <div className="flex items-center gap-4">
+          <div className="hidden text-right sm:block">
+            <p className="text-sm font-medium text-slate-900">{userName}</p>
+            <p className="text-xs text-slate-500">{userEmail}</p>
+          </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:opacity-60"
+          >
+            <LogOut className="h-4 w-4 text-slate-500" />
+            {loggingOut ? "Signing out..." : "Log out"}
+          </button>
         </div>
       </div>
     </header>

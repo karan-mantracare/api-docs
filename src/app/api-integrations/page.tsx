@@ -1,12 +1,15 @@
 import { Download, FileText } from "lucide-react";
-import { PortalHeader } from "@/components/PortalHeader";
+import { requireAuthenticatedUser } from "@/lib/auth";
 import { withBasePath } from "@/lib/base-path";
 import { API_DOCUMENTS } from "@/lib/documents";
+import { PortalHeader } from "@/components/PortalHeader";
 
-export default function ApiIntegrationsPage() {
+export default async function ApiIntegrationsPage() {
+  const user = await requireAuthenticatedUser("/api-integrations");
+
   return (
     <div className="min-h-screen bg-[#f6f8fc]">
-      <PortalHeader />
+      <PortalHeader userName={user.name} userEmail={user.email} />
 
       <main className="mx-auto max-w-5xl px-6 py-12">
         <div className="max-w-2xl">
