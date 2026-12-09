@@ -30,8 +30,8 @@ jobs:
         id: meta
         run: |
           SHORT_SHA="${GITHUB_SHA::7}"
-          echo "sha_tag=bunker.mantracare.com/lovable/mantracare-integration-portal:sha-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
-          echo "initial_tag=bunker.mantracare.com/lovable/mantracare-integration-portal:1.0" >> "$GITHUB_OUTPUT"
+          echo "sha_tag=bunker.mantracare.com/lovable/api-docs:sha-${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "initial_tag=bunker.mantracare.com/lovable/api-docs:1.01" >> "$GITHUB_OUTPUT"
 
       - name: Build and push linux/amd64 image
         uses: docker/build-push-action@v6

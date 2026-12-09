@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  basePath: "/mantracare-integration-portal",
-  assetPrefix: "/mantracare-integration-portal",
+  basePath: "/api-docs",
+  assetPrefix: "/api-docs",
   images: {
     unoptimized: true,
   },

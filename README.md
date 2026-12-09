@@ -1,13 +1,13 @@
 # MantraCare Integration Portal
 
-A Next.js (TypeScript) and Neon PostgreSQL portal packaged for MantraCare Minis (`basePath: /mantracare-integration-portal`), where authorized users can explore MantraCare's SSO and API integration options and download client-ready PDF API documentation.
+A Next.js (TypeScript) and Neon PostgreSQL portal packaged for MantraCare Minis (`basePath: /api-docs`), where authorized users can explore MantraCare's SSO and API integration options and download client-ready PDF API documentation.
 
 ## Architecture
 
-- **Authentication**: MantraCare token handshake (`POST /mantracare-integration-portal/api/auth/handshake`) validating UUID tokens against `https://api.mantracare.com/user/user-info`, preserving `BIGINT` `user_id` precision, upserting `users`, and issuing opaque SHA-256-hashed session tokens stored in `sessions` and client `sessionStorage`.
+- **Authentication**: MantraCare token handshake (`POST /api-docs/api/auth/handshake`) validating UUID tokens against `https://api.mantracare.com/user/user-info`, preserving `BIGINT` `user_id` precision, upserting `users`, and issuing opaque SHA-256-hashed session tokens stored in `sessions` and client `sessionStorage`.
 - **Loading Shell & Referrer Policy**: Pages (`/`, `/sso`, `/api-integrations`) serve only `"Loading your session…"` until authenticated and enforce `Referrer-Policy: no-referrer`. Protected data is fetched from `/api/portal-data` using `Authorization: Bearer <session_token>`.
 - **Neon PostgreSQL & RLS**: `users`, `sessions`, and `audit_logs` enforce Row-Level Security (`FORCE ROW LEVEL SECURITY`) using transaction-local `app.current_user_id` under the restricted `app_runtime` (`NOBYPASSRLS`) role.
-- **Private PDF Storage**: Searchable PDFs are stored privately under `private/pdfs/` and served only through `GET /mantracare-integration-portal/api/documents/[documentId]` with `Content-Disposition: attachment`.
+- **Private PDF Storage**: Searchable PDFs are stored privately under `private/pdfs/` and served only through `GET /api-docs/api/documents/[documentId]` with `Content-Disposition: attachment`.
 
 ## Setup
 
